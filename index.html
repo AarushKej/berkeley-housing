@@ -664,7 +664,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{--ink:#2b3330;--mute:#6c7571;--line:#e6e8e5;--soft:#f4f6f3;--acc:#4f7d60;--g:#a9d3b3;--y:#f3dc9a;--r:#eab0ab;--gD:#3f7a52;--yD:#8a6a12;--rD:#9a4a44}
+:root{--n:#bcd6ef;--nD:#3b6a96;--ink:#2b3330;--mute:#6c7571;--line:#e6e8e5;--soft:#f4f6f3;--acc:#4f7d60;--g:#a9d3b3;--y:#f3dc9a;--r:#eab0ab;--gD:#3f7a52;--yD:#8a6a12;--rD:#9a4a44}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
 button,select,input{font:inherit;color:inherit}
@@ -724,6 +724,14 @@ select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background
 .base button{border:0;background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
 .base button[aria-pressed=true]{background:var(--acc);color:#fff}
 .pc .rt{background:var(--soft);border-radius:8px;padding:8px 10px;margin:0 0 12px;font-size:13px}.pc .rt b{font-size:14px}.pc .rt .m{color:var(--mute);font-size:12px;margin-top:2px}
+.hb{display:flex;gap:8px;margin-left:auto}.btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.side h2 .src{display:block;font-weight:400;font-size:12px;margin-top:2px}
+.stb{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:1px;white-space:nowrap}.stb.t{background:#d9eddd;color:#2f6a43}.stb.s{background:#fcefca;color:#7a5a0c}.stb.x{background:#ececec;color:#6b6b6b}
+.sx{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:10px;margin-right:4px;vertical-align:1px;color:#fff}.sx.t{background:#3f7a52}.sx.s{background:#b98a1d}
+.tag.ni{opacity:.45}.tag.ni small,.tag.ni{text-decoration:line-through}
+.card.ni{opacity:.55}
+.pc dd .chg{font-size:12px;font-weight:600;margin-left:6px}.pc dd .nt{font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+.lg-st{display:block;margin-top:2px;color:var(--mute)}
 @media(max-width:820px){#info{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52%}.main{grid-template-columns:1fr;grid-template-rows:60vh auto}.app{height:auto}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}}
 </style></head><body>
 <div class="app">
@@ -732,7 +740,8 @@ select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background
  <label class="f">Area <select id="nb"><option value="">All neighborhoods</option></select></label>
  <label class="f">Max / person <input id="mx" type="range" min="1300" max="3100" step="50" value="3100"><b id="mxv"></b></label>
  <label class="f">Sort <select id="so"><option value="rank">Best score</option><option value="pp">Cheapest</option><option value="walk">Closest</option></select></label>
- <span class="f">Open rows in <span class="seg"><button id="oG" aria-pressed="true">Google Sheet</button><button id="oC" aria-pressed="false">Claude sheet</button></span></span>
+ <label class="f">Status <select id="sf"><option value="open">Hide not interested</option><option value="all">All</option><option value="none">Not looked at yet</option><option>Tour scheduled</option><option>Toured</option><option>Not interested</option></select></label>
+ <span class="hb"><a class="btn p" href="https://docs.google.com/spreadsheets/d/1WrzpDB9psXSgiE2_6LY2sa18LW4TxFZlWhNE53NptE8/edit#gid=1003" target="_blank" rel="noopener">+ Add a house</a><a class="btn" href="https://docs.google.com/spreadsheets/d/1WrzpDB9psXSgiE2_6LY2sa18LW4TxFZlWhNE53NptE8/edit#gid=0" target="_blank" rel="noopener">Open the sheet</a></span>
 </header>
 <div class="main">
  <div class="mapwrap"><div id="map"></div><div id="info" hidden></div></div>
@@ -747,18 +756,24 @@ select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background
 //# sourceMappingURL=leaflet.js.map</script>
 <script>
 const D=[[1,"1850 Arch St","1850–1862 Arch St",1472,3995,4,"Northside",79,"Corrected",8,6,37.87529,-122.264147,"https://hotpads.com/1850-1862-arch-berkeley-ca-94709-249jd65/pad",0],[2,"Addison Arts Apartments","1935 Addison St",1654,4525,5,"Downtown",78,"Corrected",9,7,37.870742,-122.272101,"https://www.rentable.co/berkeley-ca/1935-addison-st",0],[2,"1694 Oxford St, Unit C","1694 Oxford St",1645,4500,3,"Northside",78,"✓ Confirmed",10,8,37.876981,-122.266766,"https://www.forrentuniversity.com/ca/berkeley/1694-oxford-st/n2dp80q",0],[4,"2330 Blake St","2330 Blake St",1615,4412,10,"Southside",77,"✓ Confirmed",11,9,37.863692,-122.26207,"https://www.rentable.co/berkeley-ca/2330-blake-st",0],[5,"2573 Virginia St, Unit B","2573 Virginia St",1607,4390,8,"Northside",76,"✓ Confirmed",12,10,37.877982,-122.259417,"https://www.apartmentfinder.com/California/Berkeley/Berkeley-Hills-Neighborhood-Apartments/3-Bedrooms",1],[5,"The Metropolitan","2301 Durant Ave",1748,4800,2,"Southside",76,"Corrected",13,11,37.867307,-122.263496,"https://www.zillow.com/apartments/berkeley-ca/the-metropolitan/65YRJN",0],[5,"2226 Channing Way, Unit 3","2226 Channing Way",1472,3995,5,"Southside",76,"✓ Confirmed",14,12,37.866149,-122.264399,"https://www.apartments.com/2226-channing-way-berkeley-ca-unit-3/xfp234n/",0],[8,"Shattuck Apartments","2322 Shattuck Ave",1540,4195,6,"Downtown",75,"Couldn't confirm",15,13,37.86719,-122.267897,"https://www.rentcafe.com/apartments/ca/berkeley/shattuck-apartments/default.aspx",0],[8,"2514 Piedmont Ave","2514–2516 Piedmont Ave",1369,3695,6,"Southside",75,"✓ Confirmed",16,14,37.865583,-122.251697,"https://www.rentler.com/places-for-rent/ca/berkeley/2514-piedmont-ave/12705738",0],[10,"2729 Dwight","2729 Dwight Way",1595,4353,8,"Southside",74,"✓ Confirmed",17,15,37.865872,-122.252688,"https://properties.tbgpm.com/berkeley/2729-dwight/student/",0],[10,"2129 Haste St","2129–2137 Haste St",1472,3995,9,"Downtown",74,"Couldn't confirm",18,16,37.865039,-122.266844,"https://apartments.com/2129-haste-street-berkeley-ca/mhf9y1k",0],[10,"2414 Telegraph","2410–2424 Telegraph Ave",1855,5040,4,"Southside",74,"✓ Confirmed",19,17,37.866655,-122.258867,"https://properties.tbgpm.com/berkeley/2414-telegraph/",0],[13,"The Lair","2077 Haste St",1918,5295,9,"Downtown",72,"✓ Confirmed",20,18,37.864814,-122.268543,"https://www.zillow.com/apartments/berkeley-ca/the-lair/CkGFHV/",0],[14,"1919 Haste St","1919 Haste St",1511,4300,13,"Downtown",71,"✓ Confirmed",21,19,37.864456,-122.271319,"https://www.apartments.com/1919-haste-st-berkeley-ca/4s5h3zk",0],[14,"1634 Milvia St","1634 Milvia St",1336,3600,13,"North Berkeley (Gourmet Ghetto)",71,"✓ Confirmed",22,20,37.877002,-122.271402,"https://www.forrentuniversity.com/ca/berkeley/1634-milvia/w10lkpk",0],[14,"Piedmont Palace #208","2437 Piedmont Ave",1885,5200,4,"Southside",71,"Corrected",23,21,37.86663,-122.251808,"https://www.homes.com/property/piedmont-palace-berkeley-ca/ktkh0krec3rf3",0],[17,"2208 Parker St","2208 Parker St",1302,3500,12,"Southside",70,"✓ Confirmed",24,22,37.862436,-122.264626,"https://www.zillow.com/b/2208-parker-st-berkeley-ca-9NVKwr/",0],[18,"2585 Virginia St","2585 Virginia St",2023,5600,5,"Northside",69,"Corrected",25,23,37.878015,-122.259207,"https://apartments.com/2585-virginia-st-berkeley-ca/nf1sfmm",0],[18,"2525 Benvenue Ave","2525 Benvenue Ave",1643,4495,10,"Southside",69,"Couldn't confirm",26,24,37.864709,-122.255069,"https://hotpads.com/berkeley-ca/apartments-for-rent?beds=3-3",1],[20,"Stadium Heights","2308 Warring St",1473,4000,12,"Southside",68,"Couldn't confirm",27,25,37.869157,-122.251008,"https://www.forrent.com/ca/berkeley/stadium-heights-llc/3vq2jyf",0],[20,"1803 Oxford St","1803 Oxford St",1980,5475,4,"Northside",68,"✓ Confirmed",28,26,37.875492,-122.266416,"https://hotpads.com/1803-oxford-st-berkeley-ca-94709-25bxq5j/pad",0],[20,"2230 Dwight Way","2230 Dwight Way",1748,4800,8,"Southside",68,"✓ Confirmed",29,27,37.864297,-122.264539,"https://hotpads.com/2230-dwight-way-berkeley-ca-94704-snuxtq/pad",0],[23,"2701 Durant","2701 Durant Ave",2150,5970,3,"Southside",67,"✓ Confirmed",30,28,37.868429,-122.254373,"https://properties.tbgpm.com/berkeley/2701-durant/",0],[23,"FOUND Study Downtown","2024 Durant Ave",2134,5925,6,"Downtown",67,"Corrected",31,29,37.866402,-122.269627,"https://www.rentcafe.com/flex-leasing/ca/berkeley/varsity-berkeley0/default.aspx",0],[23,"2610 Regent St","2610 Regent St",1540,4195,12,"Southside",67,"Corrected",32,30,37.863158,-122.257706,"https://www.rentcafe.com/apartments/ca/berkeley/2610-regent-st/default.aspx",0],[23,"Parker House","2511 Parker St",1678,4595,11,"Southside",67,"Mixed prices",33,31,37.86346,-122.257422,"https://www.rentable.co/berkeley-ca/parker-house",0],[23,"2620 Hillegass Ave","2620 Hillegass Ave",1643,4495,12,"Southside",67,"Couldn't confirm",34,32,37.86305,-122.256383,"https://hotpads.com/2620-hillegass-ave-berkeley-ca-94704-1m88555/pad",0],[23,"2605 Fulton St","2605 Fulton St",1815,4995,10,"Southside",67,"Couldn't confirm",35,33,37.862257,-122.264767,"https://www.apartments.com/berkeley-ca/3-bedrooms/",1],[29,"2430 Prospect","2430 Prospect St",1816,4999,10,"Southside",66,"✓ Confirmed",36,34,37.866945,-122.249828,"https://properties.tbgpm.com/berkeley/2430-prospect/",0],[29,"The Valiant","2538 Durant Ave",2379,6837,3,"Southside",66,"Corrected",37,35,37.867885,-122.258086,"https://www.thevaliantberkeley.com/floorplans",0],[29,"URSA Berkeley","2124 Bancroft Way",2055,5695,4,"Downtown",66,"Corrected",38,36,37.867681,-122.266797,"https://www.apartments.com/listing/q9lzr0w",0],[29,"Modera Berkeley","2119 University Ave",2273,6328,4,"Downtown",66,"Corrected",39,37,37.872328,-122.267893,"https://edge.apartmentiq.io/berkeley-ca/bachenheimer",0],[33,"2715 Dwight","2715 Dwight Way",1944,5370,8,"Southside",65,"✓ Confirmed",40,38,37.865836,-122.253251,"https://properties.tbgpm.com/berkeley/2715-dwight/",0],[33,"1837 Parker St","1837 Parker St",1302,3500,20,"South Berkeley",65,"Off market now",41,39,37.861438,-122.273183,"https://www.trulia.com/home/1837-parker-st-berkeley-ca-94703-24833481",0],[33,"12 Panoramic","12 Panoramic Way",2057,5700,8,"Panoramic Hill",65,"Corrected",42,40,37.868021,-122.248346,"https://www.homes.com/property/12-panoramic-berkeley-ca/qtxkdvh5fngzj/",0],[33,"2252 Parker St","2252 Parker St",1815,4995,12,"Southside",65,"Corrected",43,41,37.862564,-122.263692,"https://hotpads.com/2252-parker-berkeley-ca-94704-skzfhd/pad",0],[37,"2124 Parker","2124 Parker St",1913,5280,12,"Southside",64,"✓ Confirmed",44,42,37.86219,-122.266502,"https://properties.tbgpm.com/berkeley/2124-parker/",0],[37,"The Laureate","2556 Telegraph Ave",2108,5850,10,"Southside",64,"✓ Confirmed",45,43,37.864064,-122.258782,"https://www.apartments.com/listing/jbf8jm6/",0],[37,"2431 Ellsworth St","2431 Ellsworth St",1748,4800,7,"Southside",64,"Couldn't confirm",46,44,37.865334,-122.263092,"https://www.zillow.com/berkeley-ca/rentals/3-bedrooms/",1],[37,"2410 Dwight Way","2410 Dwight Way",1849,5095,7,"Southside",64,"Couldn't confirm",47,45,37.86487,-122.260085,"https://www.apartments.com/2410-dwight-way-berkeley-ca/fqbg15t",0],[41,"1575 Arch St","1575 Arch St",1645,4500,15,"Northside",63,"✓ Confirmed",48,46,37.879601,-122.264641,"https://www.apartments.com/1575-arch-st-berkeley-ca-unit-3bedroom1bath/gdhc5jy",0],[41,"1122U","1122 University Ave",1421,3847,26,"West Berkeley",63,"✓ Confirmed",49,47,37.869083,-122.291462,"https://www.apartments.com/1122u-berkeley-ca/x5ewq2m",0],[41,"2121 Blake St","2121 Blake St",1576,4300,12,"Southside",63,"✓ Confirmed",50,48,37.863228,-122.266457,"https://www.apartmentfinder.com/California/Berkeley/Downtown-Berkeley-Neighborhood-Apartments/3-Bedrooms",1],[41,"Berkeley Bowl Victorian flat","Near Berkeley Bowl (Shattuck & Oregon)",1578,4495,22,"South Berkeley",63,"✓ Confirmed",51,49,37.857465,-122.267661,"https://och.berkeley.edu/housing/property/berkeley-bowl-victorian-flat-3-bed-2-bath/ocp5d3ejkp",0],[41,"The Standard","2580 Bancroft Way",2533,7299,2,"Southside",63,"Corrected",52,50,37.86888,-122.257541,"https://www.apartments.com/the-standard-at-berkeley-berkeley-ca/r6pjf10/",0],[41,"2627 Hillegass Ave","2627 Hillegass Ave",1884,5195,12,"Southside",63,"Corrected",53,51,37.862956,-122.256228,"https://hotpads.com/2627-hillegass-avenue-berkeley-ca-94704-244aub5/pad",0],[47,"B28","2028 Bancroft Way",2364,6595,5,"Downtown",62,"Couldn't confirm",54,52,37.867289,-122.269668,"https://www.rentcafe.com/apartments/ca/berkeley/2028-bancroft-way/default.aspx",0],[47,"Sterling Allston","2116 Allston Way",2235,6217,4,"Downtown",62,"✓ Confirmed",55,53,37.869427,-122.267411,"https://www.rentable.co/berkeley-ca/gaia",0],[49,"Stranda Apartments","1901 Dwight Way",1746,4795,12,"Downtown",61,"Corrected",56,54,37.863424,-122.27202,"https://www.rentable.co/berkeley-ca/1901-dwight-way",0],[50,"The Granada","2510 Bancroft Way",2261,6295,2,"Southside",60,"Mixed prices",57,55,37.868706,-122.258876,"https://www.redfin.com/city/1590/CA/Berkeley/apartments-for-rent",1],[50,"2412 Ellsworth St","2412 Ellsworth St",2021,5595,6,"Southside",60,"Corrected",58,56,37.865881,-122.263347,"https://www.rentcafe.com/apartments/ca/berkeley/2412-ellsworth-st/default.aspx",0],[50,"Vero Hills Apartments","2811–2815 Channing Way",2055,5695,8,"Southside",60,"Corrected",59,57,37.867911,-122.251546,"https://rentable.co/berkeley-ca/2811-2815-channing-way",0],[53,"1534 Arch St","1534 Arch St",1746,4795,14,"Northside",59,"Off market now",60,58,37.879652,-122.264793,"https://www.trulia.com/home/1534-arch-st-3-berkeley-ca-94708-462228497",0],[54,"2214 Ashby Ave","2214 Ashby Ave",1422,3850,24,"South Berkeley",58,"Off market now",61,59,37.855143,-122.267227,"https://www.trulia.com/home/2214-ashby-ave-berkeley-ca-94705-2089334370",0],[55,"2615 Telegraph Ave","2615 Telegraph Ave",2108,5850,11,"Southside",55,"Corrected",62,60,37.862991,-122.258628,"https://www.apartments.com/2615-telegraph-ave-berkeley-ca-unit-401/w6c1sbk",0],[55,"2520 College Ave","2520 College Ave",2261,6295,7,"Southside",55,"Corrected",63,61,37.864975,-122.253948,"https://www.rentcafe.com/apartments/ca/berkeley/2520-college/default.aspx",0],[55,"Bosco","1717 University Ave",2016,5350,16,"Downtown",55,"Corrected",64,62,37.87115,-122.27715,"https://showmojo.com/l/c373135053/1717-university-ave-503-1-berkeley-ca-94703?g=2",0],[55,"RUMI at King","2099 Martin Luther King Jr Way",2366,6599,12,"Downtown",55,"✓ Confirmed",65,63,37.870654,-122.272813,"https://www.apartments.com/rumi-at-king-berkeley-ca/w86tq2l",0],[59,"Parker (Greystar)","2038 Parker St",2462,6880,12,"South Berkeley",53,"✓ Confirmed",66,64,37.861911,-122.268679,"https://www.rentcafe.com/apartments/ca/berkeley/parker-0/default.aspx",0],[60,"2122 Sacramento St (upper)","2122 Sacramento St",1765,4850,25,"West Berkeley",50,"✓ Confirmed",67,65,37.868585,-122.281975,"https://www.apartments.com/2122-sacramento-st-berkeley-ca-unit-upper/bzz7eh8/",0],[61,"The Den","2510 Channing Way",3016,8495,5,"Southside",48,"Corrected",68,66,37.866959,-122.258199,"https://www.homes.com/property/the-den-berkeley-ca/qtqw52lkpl55w",0],[62,"2909 Newbury St","2909 Newbury St",1628,4450,30,"South Berkeley",46,"✓ Confirmed",69,67,37.855911,-122.267441,"https://www.apartments.com/listing/d085wxj",0],[63,"1309 Ward St","1309 Ward St",2158,5995,28,"West Berkeley",40,"Corrected",70,68,37.857446,-122.284241,"https://www.apartments.com/1309-ward-st-berkeley-ca/z6pgyzy",0],[64,"2030 Eunice St","2030 Eunice St",2332,6500,27,"North Berkeley (Gourmet Ghetto)",36,"Couldn't confirm",71,69,37.885444,-122.270793,"https://www.homes.com/berkeley-ca/homes-for-rent/3-bedroom",1]];
-const P=D.map((d,i)=>({i,rank:d[0],name:d[1],addr:d[2],pp:d[3],tot:d[4],walk:d[5],nb:d[6],score:d[7],st:d[8],cr:d[9],gr:d[10],lat:d[11],lon:d[12],url:d[13],gen:d[14]}));
-const CL="https://claude.ai/artifact/9PKUifxx7QYA7dwu3xyYXn#sheet-sht_vyj8eccyt3.0~";
-const GS="https://docs.google.com/spreadsheets/d/1WrzpDB9psXSgiE2_6LY2sa18LW4TxFZlWhNE53NptE8/edit#gid=0&range=";
-let mode='G';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+Number(n).toLocaleString();
-const row=p=>mode==='C'?CL+'A'+p.cr+'-U'+p.cr:GS+'A'+p.gr+':U'+p.gr;
+const SID="1WrzpDB9psXSgiE2_6LY2sa18LW4TxFZlWhNE53NptE8";
+const PUB=""; // "Publish to web" id (the 2PACX-… part), if the sheet is published that way
+const GSB=`https://docs.google.com/spreadsheets/d/${SID}/edit#`;
+const ADD_URL=GSB+'gid=1003';
+let P=D.map((d,i)=>({i,rank:d[0],name:d[1],addr:d[2],pp:d[3],tot:d[4],walk:d[5],nb:d[6],score:d[7],st:d[8],gr:d[10],lat:d[11],lon:d[12],url:d[13],gen:!!d[14],status:'',notes:'',added:false}));
+let live=null; // null = loading, true = from sheet, false = saved copy
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>isFinite(n)?'$'+Math.round(n).toLocaleString():'—';
+const row=p=>p.added?GSB+`gid=1003&range=A${p.gr}:I${p.gr}`:GSB+`gid=0&range=A${p.gr}:W${p.gr}`;
+const statusCell=p=>p.added?GSB+`gid=1003&range=F${p.gr}`:GSB+`gid=0&range=V${p.gr}`;
 const weak=p=>/Couldn't|Off market|Mixed/.test(p.st);
-const band=p=>p.score>=70?['var(--g)','var(--gD)','Score '+p.score]:p.score>=60?['var(--y)','var(--yD)','Score '+p.score]:['var(--r)','var(--rD)','Score '+p.score];
+const band=p=>p.added?['var(--n)','var(--nD)']:p.score>=70?['var(--g)','var(--gD)']:p.score>=60?['var(--y)','var(--yD)']:['var(--r)','var(--rD)'];
+const rk=p=>p.added?'New':'#'+p.rank;
 const gmaps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.addr.includes('Berkeley Bowl')?'Berkeley Bowl, 2020 Oregon St, Berkeley, CA':p.addr.split('/')[0].replace(/–\d+/,'')+', Berkeley, CA');
 const sview=p=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lon}`;
 const walkDir=p=>`https://www.google.com/maps/dir/?api=1&origin=${p.lat},${p.lon}&destination=Sather+Gate,+Berkeley,+CA&travelmode=walking`;
+const ST={'Toured':{c:'t',g:'✓',l:'Toured'},'Tour scheduled':{c:'s',g:'◷',l:'Tour scheduled'},'Not interested':{c:'x',g:'✕',l:'Not interested'}};
+const stBadge=p=>ST[p.status]?`<span class="stb ${ST[p.status].c}">${ST[p.status].g} ${ST[p.status].l}</span>`:'';
 
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([37.8675,-122.262],15);
 const EA='Tiles © <a href="https://www.esri.com">Esri</a>, HERE, Garmin, © OpenStreetMap contributors';
@@ -772,45 +787,44 @@ let cur=bases.Light.addTo(map);
 const BC=L.control({position:'topright'});BC.onAdd=()=>{const d=L.DomUtil.create('div','base');d.innerHTML=Object.keys(bases).map((k,i)=>`<button data-k="${k}" aria-pressed="${i===0}">${k==='Light'?'Map':k}</button>`).join('');L.DomEvent.disableClickPropagation(d);d.onclick=e=>{const b=e.target.closest('button');if(!b)return;map.removeLayer(cur);cur=bases[b.dataset.k].addTo(map);d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};return d};BC.addTo(map);
 L.control.zoom({position:'topright'}).addTo(map);
 map.createPane('route');map.getPane('route').style.zIndex=610;map.getPane('route').style.pointerEvents='none';map.createPane('selp');map.getPane('selp').style.zIndex=620;map.getPane('selp').style.pointerEvents='none';
-const LG=L.control({position:'bottomright'});LG.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<i style="background:var(--g)"></i>Score 70+<br><i style="background:var(--y)"></i>Score 60–69<br><i style="background:var(--r)"></i>Score under 60<br><i style="background:#fff;border:1.5px dashed #8f9893"></i>Price not confirmed';return d};LG.addTo(map);
+const LG=L.control({position:'bottomright'});LG.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML='<i style="background:var(--g)"></i>Score 70+<br><i style="background:var(--y)"></i>Score 60–69<br><i style="background:var(--r)"></i>Score under 60<br><i style="background:var(--n)"></i>Added by us<br><i style="background:#fff;border:1.5px dashed #8f9893"></i>Price not confirmed<br><span class="lg-st"><b class="sx t">✓</b> toured · <b class="sx s">◷</b> tour scheduled</span>';return d};LG.addTo(map);
 L.marker([37.86996,-122.25948],{pane:'selp',icon:L.divIcon({className:'pp',html:'<div class="campus">Sather Gate</div>',iconSize:[0,0]}),keyboard:false,interactive:false}).addTo(map);
 
-function card(p){const [bg,fg]=band(p);return `<div class="pc"><div class="t"><h3>#${p.rank} ${esc(p.name)}</h3><span class="badge" style="background:${bg};color:${fg}">Score ${p.score}</span></div>
-<div class="ad">${esc(p.addr)} · ${esc(p.nb)}</div>
+function card(p){const [bg,fg]=band(p);return `<div class="pc"><div class="t"><h3>${p.added?'':rk(p)+' '}${esc(p.name)}</h3><span class="badge" style="background:${bg};color:${fg}">${p.added?'Added':'Score '+p.score}</span></div>
+<div class="ad">${esc(p.addr)}${p.nb?' · '+esc(p.nb):''}</div>
 <div class="big">${money(p.pp)} <span>est. all-in per person / mo</span></div>
-<dl><dt>Total rent</dt><dd>${money(p.tot)}/mo for 3</dd><dt>Walk to campus</dt><dd>${p.walk} min</dd><dt>Price check</dt><dd>${esc(p.st)}</dd></dl>${p.gen?'<p style="margin:-4px 0 10px;font-size:12px;color:var(--mute)">No page for this exact unit was found, so the button opens the search results it came from.</p>':''}
+<dl><dt>Total rent</dt><dd>${money(p.tot)}/mo for 3</dd><dt>Walk to campus</dt><dd>${isFinite(p.walk)?p.walk+' min':'—'}</dd>${p.added?`<dt>Added by</dt><dd>${esc(p.by||'—')}</dd>`:`<dt>Price check</dt><dd>${esc(p.st)}</dd>`}
+<dt>Tour status</dt><dd>${ST[p.status]?stBadge(p):'Not set'} <a class="chg" href="${esc(statusCell(p))}" target="_blank" rel="noopener">Change ↗</a>${p.notes?`<div class="nt">${esc(p.notes)}</div>`:''}</dd></dl>${p.gen?'<p style="margin:-4px 0 10px;font-size:12px;color:var(--mute)">No page for this exact unit was found, so the button opens the search results it came from.</p>':''}
 <div class="rt" id="rt-${p.i}">Finding the walking route to Sather Gate…</div>
-<div class="btns"><a class="p" href="${esc(p.url)}" target="_blank" rel="noopener">${p.gen?'Listing search ↗':'View listing ↗'}</a><a href="${esc(row(p))}" target="_blank" rel="noopener">Sheet row</a><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps</a><a href="${esc(sview(p))}" target="_blank" rel="noopener">Street View</a></div></div>`}
-const tagHtml=p=>{const [bg]=band(p);return `<div class="tag${weak(p)?' w':''}" data-i="${p.i}" style="${weak(p)?'':`--c:${bg};background:${bg}`}"><small>#${p.rank}</small>${money(p.pp)}</div>`};
-let selMk=null;
-const mk={};
-for(const p of P){
- const [bg]=band(p);
- const html=tagHtml(p);
- const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pp',html,iconSize:[0,0]}),riseOnHover:true,title:`#${p.rank} ${p.name}`,zIndexOffset:1000-p.rank*10});
- m.on('mouseover',()=>hl(p.i,true));m.on('mouseout',()=>hl(p.i,false));
- m.on('click',()=>openInfo(p));
- mk[p.i]=m;
+<div class="btns">${p.url?`<a class="p" href="${esc(p.url)}" target="_blank" rel="noopener">${p.gen?'Listing search ↗':'View listing ↗'}</a>`:''}<a href="${esc(row(p))}" target="_blank" rel="noopener">Sheet row</a><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps</a><a href="${esc(sview(p))}" target="_blank" rel="noopener">Street View</a></div></div>`}
+const tagHtml=p=>{const [bg]=band(p);const s=ST[p.status];return `<div class="tag${weak(p)?' w':''}${p.status==='Not interested'?' ni':''}" data-i="${p.i}" style="${weak(p)?'':`--c:${bg};background:${bg}`}">${s&&s.c!=='x'?`<b class="sx ${s.c}">${s.g}</b>`:''}<small>${rk(p)}</small>${money(p.pp)}</div>`};
+let selMk=null,mk={},sel=null;
+function build(){
+ for(const k in mk)map.removeLayer(mk[k]);mk={};
+ for(const p of P){if(!isFinite(p.lat)||!isFinite(p.lon))continue;
+  const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pp',html:tagHtml(p),iconSize:[0,0]}),riseOnHover:true,title:`${rk(p)} ${p.name}`,zIndexOffset:p.added?900:1000-p.rank*10});
+  m.on('mouseover',()=>hl(p.i,true));m.on('mouseout',()=>hl(p.i,false));m.on('click',()=>openInfo(p));mk[p.i]=m}
+ const keep=nbSel.value;nbSel.innerHTML='<option value="">All neighborhoods</option>'+[...new Set(P.map(p=>p.nb).filter(Boolean))].map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join('');
+ render();
 }
-let sel=null;
 function hl(i,v){if(!v&&sel===i)return;document.querySelectorAll(`[data-i="${i}"]`).forEach(e=>e.classList.toggle('on',v))}
-const nbSel=document.getElementById('nb');[...new Set(P.map(p=>p.nb))].forEach(n=>nbSel.insertAdjacentHTML('beforeend',`<option>${esc(n)}</option>`));
-const mx=document.getElementById('mx'),mxv=document.getElementById('mxv'),so=document.getElementById('so'),list=document.getElementById('list');
+const nbSel=document.getElementById('nb'),mx=document.getElementById('mx'),mxv=document.getElementById('mxv'),so=document.getElementById('so'),sf=document.getElementById('sf'),list=document.getElementById('list');
+const stOk=p=>sf.value==='all'?true:sf.value==='open'?p.status!=='Not interested':sf.value==='none'?!p.status:p.status===sf.value;
 function render(){
  const max=+mx.value;mxv.textContent=max>=3100?'Any':money(max);
- const vis=P.filter(p=>(!nbSel.value||p.nb===nbSel.value)&&p.pp<=max).sort((a,b)=>so.value==='pp'?a.pp-b.pp:so.value==='walk'?a.walk-b.walk||a.rank-b.rank:a.rank-b.rank);
+ const R=p=>p.added?1e6+p.gr:p.rank;
+ const vis=P.filter(p=>(!nbSel.value||p.nb===nbSel.value)&&(!isFinite(p.pp)||p.pp<=max)&&stOk(p)).sort((a,b)=>so.value==='pp'?(a.pp||1e9)-(b.pp||1e9):so.value==='walk'?((isFinite(a.walk)?a.walk:999)-(isFinite(b.walk)?b.walk:999))||R(a)-R(b):R(a)-R(b));
  const ids=new Set(vis.map(p=>p.i));
- for(const p of P){const m=mk[p.i];if(ids.has(p.i)){if(!map.hasLayer(m))m.addTo(map)}else if(map.hasLayer(m))map.removeLayer(m)}
- document.getElementById('cnt').textContent=`${vis.length} of ${P.length} places`;
- list.innerHTML=vis.map(p=>{const [bg]=band(p);return `<div class="card" data-i="${p.i}" tabindex="0"><span class="rk" style="background:${weak(p)?'#fff':bg};${weak(p)?'border:1.5px dashed #8f9893':''}">${p.rank}</span><span class="nm">${esc(p.name)}</span><span class="pr">${money(p.pp)}<small style="font-weight:500;color:var(--mute)">/person</small></span><span class="sub">${esc(p.nb)} · ${p.walk} min walk · ${money(p.tot)} total · ${esc(p.st)}</span><span class="ln"><a href="${esc(p.url)}" target="_blank" rel="noopener">${p.gen?'Listing search ↗':'Listing ↗'}</a><a href="${esc(row(p))}" target="_blank" rel="noopener">Sheet row</a><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps ↗</a></span></div>`}).join('');
+ for(const p of P){const m=mk[p.i];if(!m)continue;if(ids.has(p.i)){if(!map.hasLayer(m))m.addTo(map)}else if(map.hasLayer(m))map.removeLayer(m)}
+ const cnt={t:0,s:0};P.forEach(p=>{if(p.status==='Toured')cnt.t++;if(p.status==='Tour scheduled')cnt.s++});
+ document.getElementById('cnt').innerHTML=`${vis.length} of ${P.length} places · ${cnt.t} toured · ${cnt.s} scheduled<span class="src">${live===null?'Loading the latest from the Google Sheet…':live?'Live from the Google Sheet, loaded '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Showing the saved copy from Dec 2: the Google Sheet could not be reached'}</span>`;
+ list.innerHTML=vis.map(p=>{const [bg]=band(p);return `<div class="card${p.status==='Not interested'?' ni':''}" data-i="${p.i}" tabindex="0"><span class="rk" style="background:${weak(p)?'#fff':bg};${weak(p)?'border:1.5px dashed #8f9893':''}">${p.added?'New':p.rank}</span><span class="nm">${esc(p.name)} ${stBadge(p)}</span><span class="pr">${money(p.pp)}<small style="font-weight:500;color:var(--mute)">/person</small></span><span class="sub">${[p.nb,isFinite(p.walk)?p.walk+' min walk':'',money(p.tot)+' total',p.added?(p.by?'added by '+p.by:'added'):p.st].filter(Boolean).map(esc).join(' · ')}${mk[p.i]?'':' · <i>address not found on the map</i>'}</span><span class="ln">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${p.gen?'Listing search ↗':'Listing ↗'}</a>`:''}<a href="${esc(row(p))}" target="_blank" rel="noopener">Sheet row</a><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps ↗</a></span></div>`}).join('');
 }
-list.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(!c)return;openInfo(P[+c.dataset.i])});
+list.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(!c)return;const p=P[+c.dataset.i];if(mk[p.i])openInfo(p)});
 list.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)c.click()}});
 list.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(c)hl(+c.dataset.i,true)});
 list.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c)hl(+c.dataset.i,false)});
-[nbSel,mx,so].forEach(el=>el.addEventListener('input',render));
-const setMode=m=>{mode=m;document.getElementById('oC').setAttribute('aria-pressed',m==='C');document.getElementById('oG').setAttribute('aria-pressed',m==='G');render();if(sel!==null)openInfo(P[sel])};
-document.getElementById('oC').onclick=()=>setMode('C');document.getElementById('oG').onclick=()=>setMode('G');
+[nbSel,mx,so,sf].forEach(el=>el.addEventListener('input',render));
 const SG=[37.87005,-122.25947];
 let rLine=null,rCase=null,curRoute=null;const rCache={};
 function clearRoute(){curRoute=null;if(rLine){map.removeLayer(rLine);map.removeLayer(rCase);rLine=rCase=null}}
@@ -820,7 +834,7 @@ function fitTo(b){const o=info.hidden?0:info.offsetHeight,w=info.hidden?0:info.o
  const opt=narrow()?{paddingTopLeft:[30,30],paddingBottomRight:[30,o+30]}:{paddingTopLeft:[w+50,50],paddingBottomRight:[60,60]};
  map.fitBounds(b.pad(0.15),Object.assign(opt,{maxZoom:Math.min(16,Math.max(map.getZoom(),15)),animate:true}))}
 function openInfo(p){
- const prev=sel;sel=p.i;if(prev!==null&&prev!==p.i){const q=prev;sel=p.i;document.querySelectorAll(`[data-i="${q}"]`).forEach(e=>e.classList.remove('on'))}
+ const prev=sel;sel=p.i;if(prev!==null&&prev!==p.i)document.querySelectorAll(`[data-i="${prev}"]`).forEach(e=>e.classList.remove('on'));
  hl(p.i,true);document.querySelector('.mapwrap').classList.add('sel');
  if(selMk)map.removeLayer(selMk);selMk=L.marker([p.lat,p.lon],{pane:'selp',interactive:false,keyboard:false,icon:L.divIcon({className:'pp',html:tagHtml(p).replace('class="tag','class="tag on'),iconSize:[0,0]})}).addTo(map);
  info.innerHTML=`<button class="x" aria-label="Close">×</button>`+card(p);info.hidden=false;info.scrollTop=0;
@@ -832,23 +846,49 @@ function openInfo(p){
 function closeInfo(){const q=sel;sel=null;info.hidden=true;document.querySelector('.mapwrap').classList.remove('sel');if(selMk){map.removeLayer(selMk);selMk=null}clearRoute();if(q!==null)hl(q,false)}
 L.DomEvent.disableClickPropagation(info);L.DomEvent.disableScrollPropagation(info);
 map.on('click',closeInfo);
-
 const rtBox=p=>document.getElementById('rt-'+p.i);
 async function showRoute(p){
- clearRoute();curRoute=p.i;
+ clearRoute();curRoute=p.i;const key=p.lat+','+p.lon;
  try{
-  if(!rCache[p.i]){const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${p.lon},${p.lat};${SG[1]},${SG[0]}?overview=full&geometries=geojson`);if(!r.ok)throw 0;const j=await r.json();if(!j.routes||!j.routes[0])throw 0;rCache[p.i]=j.routes[0]}
+  if(!rCache[key]){const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${p.lon},${p.lat};${SG[1]},${SG[0]}?overview=full&geometries=geojson`);if(!r.ok)throw 0;const j=await r.json();if(!j.routes||!j.routes[0])throw 0;rCache[key]=j.routes[0]}
   if(curRoute!==p.i)return;
-  const rt=rCache[p.i],ll=rt.geometry.coordinates.map(c=>[c[1],c[0]]);
+  const rt=rCache[key],ll=rt.geometry.coordinates.map(c=>[c[1],c[0]]);
   rCase=L.polyline(ll,{pane:'route',color:'#fff',weight:9,opacity:.95,interactive:false}).addTo(map);
   rLine=L.polyline(ll,{pane:'route',color:'#4f7d60',weight:5,opacity:.95,lineCap:'round',interactive:false}).addTo(map);
   fitTo(rLine.getBounds());
   const min=Math.round(rt.duration/60),mi=(rt.distance/1609.34).toFixed(2),el=rtBox(p);
-  if(el)el.innerHTML=`<b>${min} min walk</b> to Sather Gate · ${mi} mi · <a href="${esc(walkDir(p))}" target="_blank" rel="noopener">Directions ↗</a><div class="m">Your sheet's ${p.walk} min is to the nearest edge of campus, so it can be shorter.</div>`;
+  if(el)el.innerHTML=`<b>${min} min walk</b> to Sather Gate · ${mi} mi · <a href="${esc(walkDir(p))}" target="_blank" rel="noopener">Directions ↗</a>${isFinite(p.walk)?`<div class="m">The sheet's ${p.walk} min is to the nearest edge of campus, so it can be shorter.</div>`:''}`;
  }catch(e){
   const el=rtBox(p);if(el&&curRoute===p.i)el.innerHTML=`Couldn't load the walking route here. <a href="${esc(walkDir(p))}" target="_blank" rel="noopener">See it in Google Maps ↗</a>`;
  }
 }
-render();
+
+/* ---- live data from the Google Sheet ---- */
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);out.push(row)}return out}
+const num=s=>{const v=parseFloat(String(s??'').replace(/[^0-9.\-]/g,''));return isFinite(v)?v:NaN};
+const srcs=gid=>[PUB&&`https://docs.google.com/spreadsheets/d/e/${PUB}/pub?gid=${gid}&single=true&output=csv`,`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}`].filter(Boolean);
+async function getTab(gid){for(const u of srcs(gid)){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const t=await r.text();if(/^\s*</.test(t))continue;const rows=parseCSV(t);if(rows.length&&rows[0].length>2)return rows}catch(e){}}return null}
+const pick=(h,re)=>h.findIndex(x=>re.test(x.trim()));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function geocode(addr){const k='geo2:'+addr.toLowerCase();try{const c=localStorage.getItem(k);if(c)return JSON.parse(c)}catch(e){}
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-122.33,37.91,-122.22,37.84&bounded=1&q='+encodeURIComponent(addr+', Berkeley, CA'));const j=await r.json();if(j&&j[0]){const v=[+j[0].lat,+j[0].lon];try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}}catch(e){}return null}
+async function loadLive(){
+ const [mi,ah]=await Promise.all([getTab(1002),getTab(1003)]);
+ if(!mi){live=false;render();return}
+ const h=mi[0],c={name:pick(h,/^Name$/i),rank:pick(h,/^Rank$/i),addr:pick(h,/^Address$/i),lat:pick(h,/^Latitude/i),lon:pick(h,/^Longitude/i),score:pick(h,/^Score$/i),pp:pick(h,/all-in/i),tot:pick(h,/total rent/i),walk:pick(h,/^Walk/i),nb:pick(h,/^Neighborhood/i),st:pick(h,/^Price check/i),gr:pick(h,/^Row in/i),url:pick(h,/^Listing link/i),lt:pick(h,/^Link type/i),status:pick(h,/^Tour status/i),notes:pick(h,/^Tour date/i)};
+ const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';
+ const L1=mi.slice(1).filter(r=>g(r,'name')&&isFinite(num(g(r,'lat')))).map(r=>({rank:num(g(r,'rank')),name:g(r,'name'),addr:g(r,'addr').replace(/, Berkeley, CA$/,''),pp:num(g(r,'pp')),tot:num(g(r,'tot')),walk:num(g(r,'walk')),nb:g(r,'nb'),score:num(g(r,'score')),st:g(r,'st'),gr:num(g(r,'gr')),lat:num(g(r,'lat')),lon:num(g(r,'lon')),url:g(r,'url'),gen:/search/i.test(g(r,'lt')),status:g(r,'status'),notes:g(r,'notes'),added:false}));
+ if(L1.length<10){live=false;render();return}
+ const L2=[];
+ if(ah){const h2=ah[0],a={name:pick(h2,/^Name$/i),addr:pick(h2,/address/i),tot:pick(h2,/total rent/i),url:pick(h2,/listing/i),walk:pick(h2,/^Walk/i),status:pick(h2,/^Tour status/i),notes:pick(h2,/^Tour date/i),by:pick(h2,/^Added by/i),pp:pick(h2,/all-in/i)};
+  const q=(r,k)=>a[k]>=0?(r[a[k]]||'').trim():'';
+  ah.slice(1).forEach((r,j)=>{if(!q(r,'name')||!q(r,'addr'))return;const tot=num(q(r,'tot'));let pp=num(q(r,'pp'));if(!isFinite(pp)&&isFinite(tot))pp=tot/3*1.03+100;
+   L2.push({rank:null,name:q(r,'name'),addr:q(r,'addr'),pp,tot,walk:num(q(r,'walk')),nb:'',score:null,st:'',gr:j+2,lat:NaN,lon:NaN,url:q(r,'url'),gen:false,status:q(r,'status'),notes:q(r,'notes'),by:q(r,'by'),added:true})})}
+ const keepSel=sel!==null?P[sel].name:null;closeInfo();
+ P=[...L1,...L2].map((p,i)=>Object.assign(p,{i}));live=true;build();
+ if(keepSel){const p=P.find(x=>x.name===keepSel);if(p&&mk[p.i])openInfo(p)}
+ let changed=false;for(const p of L2){const v=await geocode(p.addr);if(v){p.lat=v[0];p.lon=v[1];changed=true;build()}await sleep(1100)}
+}
+build();loadLive();
 </script>
 </body></html>
