@@ -711,6 +711,7 @@ select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background
 .pc .badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .pc .ad{color:var(--mute);font-size:13px;margin:2px 0 10px}
 .pc .big{font-size:22px;font-weight:800}.pc .big span{font-size:13px;font-weight:500;color:var(--mute)}
+.pc dd.ct a{white-space:nowrap;font-weight:600}
 .pc .sf{display:inline-flex;gap:6px;align-items:baseline;margin:6px 0 2px;padding:3px 10px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--mute)}.pc .sf b{font-size:15px;color:var(--ink)}
 .card .pr small.sf{display:block;font-weight:600;font-size:12px;color:var(--ink);opacity:.75}
 .pc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 12px;font-size:13px}
@@ -764,7 +765,7 @@ const SID="1WrzpDB9psXSgiE2_6LY2sa18LW4TxFZlWhNE53NptE8";
 const PUB=""; // "Publish to web" id (the 2PACX-… part), if the sheet is published that way
 const GSB=`https://docs.google.com/spreadsheets/d/${SID}/edit#`;
 const ADD_URL=GSB+'gid=1003';
-let P=D.map((d,i)=>({i,rank:d[0],name:d[1],addr:d[2],pp:d[3],tot:d[4],walk:d[5],nb:d[6],score:d[7],st:d[8],gr:d[10],lat:d[11],lon:d[12],url:d[13],gen:!!d[14],status:'',time:'',notes:'',size:'',added:false}));
+let P=D.map((d,i)=>({i,rank:d[0],name:d[1],addr:d[2],pp:d[3],tot:d[4],walk:d[5],nb:d[6],score:d[7],st:d[8],gr:d[10],lat:d[11],lon:d[12],url:d[13],gen:!!d[14],status:'',time:'',notes:'',size:'',contact:'',added:false}));
 let live=null; // null = loading, true = from sheet, false = saved copy
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>isFinite(n)?'$'+Math.round(n).toLocaleString():'—';
@@ -780,6 +781,7 @@ const ST={'Toured':{c:'t',g:'✓',l:'Toured'},'Tour scheduled':{c:'s',g:'◷',l:
 const sqft=x=>{x=String(x||'').trim();if(/^[\d,.]+$/.test(x))return x+' sq ft';const m=x.match(/(~?\s*[\d,]+(?:\s*[–-]\s*[\d,]+)?\+?)\s*sq\.?\s*ft/i);return m?m[1].replace(/\s+/g,'')+' sq ft':''};
 const bb=x=>{const m=String(x||'').match(/\d[\d–.]*\s*bd\/[\d.]+\s*ba|\d+\s*beds?/i);return m?m[0]:''};
 const szx=x=>String(x||'').replace(/~?\s*[\d,]+(?:\s*[–-]\s*[\d,]+)?\+?\s*sq\.?\s*ft/i,'').replace(/\d[\d–.]*\s*bd\/[\d.]+\s*ba|\d+\s*beds?/i,'').replace(/^[\s,;·]+|[\s,;·]+$/g,'').replace(/^\d[\d,.]*$/,'');
+const linkc=x=>esc(x).replace(/\(\d{3}\)\s?\d{3}-\d{4}/g,m=>`<a href="tel:+1${m.replace(/\D/g,'')}">${m}</a>`).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,m=>`<a href="mailto:${m}">${m}</a>`);
 const fmtTime=s=>{s=String(s||'').trim();if(!s)return '';const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])?)?$/);if(!m)return s;let h=m[4]?+m[4]:null;if(h!==null&&m[6]){const pm=/p/i.test(m[6]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}const d=new Date(+m[3],+m[1]-1,+m[2],h??0,m[5]?+m[5]:0);if(isNaN(d))return s;let o=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});if(h!==null&&!(h===0&&+m[5]===0&&!m[6]))o+=', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return o};
 const stBadge=p=>ST[p.status]?`<span class="stb ${ST[p.status].c}">${ST[p.status].g} ${ST[p.status].l}</span>`:'';
 
@@ -802,7 +804,7 @@ function card(p){const [bg,fg]=band(p);return `<div class="pc"><div class="t"><h
 <div class="ad">${esc(p.addr)}${p.nb?' · '+esc(p.nb):''}</div>${p.time?`<div class="tt"><span>${p.status==='Toured'?'Toured':'Tour'}</span>${esc(fmtTime(p.time))}</div>`:''}
 <div class="big">${money(p.pp)} <span>est. all-in per person / mo</span></div>
 <div class="sf">${sqft(p.size)?`<b>${esc(sqft(p.size))}</b>`:'<b>Sq ft</b> not listed'}${bb(p.size)?' · '+esc(bb(p.size)):''}</div>
-<dl><dt>Total rent</dt><dd>${money(p.tot)}/mo for 3</dd><dt>Walk to campus</dt><dd>${isFinite(p.walk)?p.walk+' min':'—'}</dd>${szx(p.size)?`<dt>Size details</dt><dd>${esc(p.size)}</dd>`:''}${p.added?`<dt>Added by</dt><dd>${esc(p.by||'—')}</dd>`:`<dt>Price check</dt><dd>${esc(p.st)}</dd>`}
+<dl><dt>Total rent</dt><dd>${money(p.tot)}/mo for 3</dd><dt>Walk to campus</dt><dd>${isFinite(p.walk)?p.walk+' min':'—'}</dd>${szx(p.size)?`<dt>Size details</dt><dd>${esc(p.size)}</dd>`:''}${p.contact?`<dt>Contact</dt><dd class="ct">${linkc(p.contact)}</dd>`:''}${p.added?`<dt>Added by</dt><dd>${esc(p.by||'—')}</dd>`:`<dt>Price check</dt><dd>${esc(p.st)}</dd>`}
 <dt>Tour status</dt><dd>${ST[p.status]?stBadge(p):'Not set'} <a class="chg" href="${esc(statusCell(p))}" target="_blank" rel="noopener">Change ↗</a></dd>${p.notes?`<dt>Notes</dt><dd class="nt">${esc(p.notes)}</dd>`:''}</dl>${p.gen?'<p style="margin:-4px 0 10px;font-size:12px;color:var(--mute)">No page for this exact unit was found, so the button opens the search results it came from.</p>':''}
 <div class="rt" id="rt-${p.i}">Finding the walking route to Sather Gate…</div>
 <div class="btns">${p.url?`<a class="p" href="${esc(p.url)}" target="_blank" rel="noopener">${p.gen?'Listing search ↗':'View listing ↗'}</a>`:''}<a href="${esc(row(p))}" target="_blank" rel="noopener">Sheet row</a><a href="${esc(gmaps(p))}" target="_blank" rel="noopener">Google Maps</a><a href="${esc(sview(p))}" target="_blank" rel="noopener">Street View</a></div></div>`}
@@ -884,9 +886,9 @@ async function geocode(addr){const k='geo2:'+addr.toLowerCase();try{const c=loca
 async function loadLive(){
  const [mi,ah]=await Promise.all([getTab(1002),getTab(1003)]);
  if(!mi){live=false;render();return}
- const h=mi[0],c={name:pick(h,/^Name$/i),rank:pick(h,/^Rank$/i),addr:pick(h,/^Address$/i),lat:pick(h,/^Latitude/i),lon:pick(h,/^Longitude/i),score:pick(h,/^Score$/i),pp:pick(h,/all-in/i),tot:pick(h,/total rent/i),walk:pick(h,/^Walk/i),nb:pick(h,/^Neighborhood/i),st:pick(h,/^Price check/i),gr:pick(h,/^Row in/i),url:pick(h,/^Listing link/i),lt:pick(h,/^Link type/i),status:pick(h,/^Tour status/i),time:pick(h,/^Tour date/i),notes:pick(h,/^Notes$/i),size:pick(h,/^Size/i)};
+ const h=mi[0],c={name:pick(h,/^Name$/i),rank:pick(h,/^Rank$/i),addr:pick(h,/^Address$/i),lat:pick(h,/^Latitude/i),lon:pick(h,/^Longitude/i),score:pick(h,/^Score$/i),pp:pick(h,/all-in/i),tot:pick(h,/total rent/i),walk:pick(h,/^Walk/i),nb:pick(h,/^Neighborhood/i),st:pick(h,/^Price check/i),gr:pick(h,/^Row in/i),url:pick(h,/^Listing link/i),lt:pick(h,/^Link type/i),status:pick(h,/^Tour status/i),time:pick(h,/^Tour date/i),notes:pick(h,/^Notes$/i),size:pick(h,/^Size/i),contact:pick(h,/^Contact/i)};
  const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';
- const L1=mi.slice(1).filter(r=>g(r,'name')&&isFinite(num(g(r,'lat')))).map(r=>({rank:num(g(r,'rank')),name:g(r,'name'),addr:g(r,'addr').replace(/, Berkeley, CA$/,''),pp:num(g(r,'pp')),tot:num(g(r,'tot')),walk:num(g(r,'walk')),nb:g(r,'nb'),score:num(g(r,'score')),st:g(r,'st'),gr:num(g(r,'gr')),lat:num(g(r,'lat')),lon:num(g(r,'lon')),url:g(r,'url'),gen:/search/i.test(g(r,'lt')),status:g(r,'status'),time:g(r,'time'),notes:g(r,'notes'),size:g(r,'size'),added:false}));
+ const L1=mi.slice(1).filter(r=>g(r,'name')&&isFinite(num(g(r,'lat')))).map(r=>({rank:num(g(r,'rank')),name:g(r,'name'),addr:g(r,'addr').replace(/, Berkeley, CA$/,''),pp:num(g(r,'pp')),tot:num(g(r,'tot')),walk:num(g(r,'walk')),nb:g(r,'nb'),score:num(g(r,'score')),st:g(r,'st'),gr:num(g(r,'gr')),lat:num(g(r,'lat')),lon:num(g(r,'lon')),url:g(r,'url'),gen:/search/i.test(g(r,'lt')),status:g(r,'status'),time:g(r,'time'),notes:g(r,'notes'),size:g(r,'size'),contact:g(r,'contact').replace(/^'/,''),added:false}));
  if(L1.length<10){live=false;render();return}
  const L2=[];
  if(ah){const h2=ah[0],a={name:pick(h2,/^Name$/i),addr:pick(h2,/address/i),tot:pick(h2,/total rent/i),url:pick(h2,/listing/i),walk:pick(h2,/^Walk/i),status:pick(h2,/^Tour status/i),time:pick(h2,/^Tour date/i),notes:pick(h2,/^Notes$/i),by:pick(h2,/^Added by/i),pp:pick(h2,/all-in/i),size:pick(h2,/^Size/i)};
